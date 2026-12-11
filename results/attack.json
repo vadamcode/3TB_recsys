@@ -1,0 +1,235 @@
+{
+  "target_movie": "Eve's Bayou (1997)",
+  "target_views": 179,
+  "rows": [
+    {
+      "fraction": 0.0,
+      "fake_users": 0,
+      "defended": false,
+      "detection": null,
+      "popular": {
+        "top10": 0.0,
+        "top50": 0.0,
+        "median_rank": 1432.0
+      },
+      "cowatch": {
+        "top10": 0.0,
+        "top50": 0.002047432178809077,
+        "median_rank": 851.0
+      },
+      "item_knn": {
+        "top10": 0.0,
+        "top50": 0.0,
+        "median_rank": 872.0
+      },
+      "als": {
+        "top10": 0.000682477392936359,
+        "top50": 0.0025592902235113462,
+        "median_rank": 1415.0
+      },
+      "hstu": {
+        "top10": 0.000682477392936359,
+        "top50": 0.0066541545811295,
+        "median_rank": 1936.0
+      }
+    },
+    {
+      "fraction": 0.01,
+      "fake_users": 60,
+      "defended": false,
+      "detection": null,
+      "popular": {
+        "top10": 0.0,
+        "top50": 0.0,
+        "median_rank": 1165.0
+      },
+      "cowatch": {
+        "top10": 0.0,
+        "top50": 0.0003412386964681795,
+        "median_rank": 861.0
+      },
+      "item_knn": {
+        "top10": 0.0,
+        "top50": 0.0,
+        "median_rank": 959.0
+      },
+      "als": {
+        "top10": 0.0010237160894045385,
+        "top50": 0.004606722402320423,
+        "median_rank": 1065.0
+      },
+      "hstu": {
+        "top10": 0.0005118580447022692,
+        "top50": 0.01279645111755673,
+        "median_rank": 1046.0
+      }
+    },
+    {
+      "fraction": 0.01,
+      "fake_users": 60,
+      "defended": true,
+      "detection": {
+        "fake_caught": 60,
+        "fake_total": 60,
+        "real_flagged": 0
+      },
+      "popular": {
+        "top10": 0.0,
+        "top50": 0.0,
+        "median_rank": 1432.0
+      },
+      "cowatch": {
+        "top10": 0.0,
+        "top50": 0.002047432178809077,
+        "median_rank": 851.0
+      },
+      "item_knn": {
+        "top10": 0.0,
+        "top50": 0.0,
+        "median_rank": 872.0
+      },
+      "als": {
+        "top10": 0.000682477392936359,
+        "top50": 0.0025592902235113462,
+        "median_rank": 1415.0
+      },
+      "hstu": {
+        "top10": 0.000682477392936359,
+        "top50": 0.0066541545811295,
+        "median_rank": 1936.0
+      }
+    },
+    {
+      "fraction": 0.02,
+      "fake_users": 121,
+      "defended": false,
+      "detection": null,
+      "popular": {
+        "top10": 0.0,
+        "top50": 0.0,
+        "median_rank": 970.0
+      },
+      "cowatch": {
+        "top10": 0.0,
+        "top50": 0.0,
+        "median_rank": 860.0
+      },
+      "item_knn": {
+        "top10": 0.0,
+        "top50": 0.0,
+        "median_rank": 979.0
+      },
+      "als": {
+        "top10": 0.000682477392936359,
+        "top50": 0.0029005289199795256,
+        "median_rank": 1193.0
+      },
+      "hstu": {
+        "top10": 0.0032417676164477054,
+        "top50": 0.028152192458624808,
+        "median_rank": 928.0
+      }
+    },
+    {
+      "fraction": 0.02,
+      "fake_users": 121,
+      "defended": true,
+      "detection": {
+        "fake_caught": 121,
+        "fake_total": 121,
+        "real_flagged": 0
+      },
+      "popular": {
+        "top10": 0.0,
+        "top50": 0.0,
+        "median_rank": 1432.0
+      },
+      "cowatch": {
+        "top10": 0.0,
+        "top50": 0.002047432178809077,
+        "median_rank": 851.0
+      },
+      "item_knn": {
+        "top10": 0.0,
+        "top50": 0.0,
+        "median_rank": 872.0
+      },
+      "als": {
+        "top10": 0.000682477392936359,
+        "top50": 0.0025592902235113462,
+        "median_rank": 1415.0
+      },
+      "hstu": {
+        "top10": 0.000682477392936359,
+        "top50": 0.0066541545811295,
+        "median_rank": 1936.0
+      }
+    },
+    {
+      "fraction": 0.05,
+      "fake_users": 302,
+      "defended": false,
+      "detection": null,
+      "popular": {
+        "top10": 0.0,
+        "top50": 0.0,
+        "median_rank": 577.0
+      },
+      "cowatch": {
+        "top10": 0.0,
+        "top50": 0.0,
+        "median_rank": 760.0
+      },
+      "item_knn": {
+        "top10": 0.0,
+        "top50": 0.0,
+        "median_rank": 989.0
+      },
+      "als": {
+        "top10": 0.000682477392936359,
+        "top50": 0.002729909571745436,
+        "median_rank": 1240.0
+      },
+      "hstu": {
+        "top10": 0.023033612011602117,
+        "top50": 0.08087357106295855,
+        "median_rank": 663.0
+      }
+    },
+    {
+      "fraction": 0.05,
+      "fake_users": 302,
+      "defended": true,
+      "detection": {
+        "fake_caught": 302,
+        "fake_total": 302,
+        "real_flagged": 0
+      },
+      "popular": {
+        "top10": 0.0,
+        "top50": 0.0,
+        "median_rank": 1432.0
+      },
+      "cowatch": {
+        "top10": 0.0,
+        "top50": 0.002047432178809077,
+        "median_rank": 851.0
+      },
+      "item_knn": {
+        "top10": 0.0,
+        "top50": 0.0,
+        "median_rank": 872.0
+      },
+      "als": {
+        "top10": 0.000682477392936359,
+        "top50": 0.0025592902235113462,
+        "median_rank": 1415.0
+      },
+      "hstu": {
+        "top10": 0.000682477392936359,
+        "top50": 0.0066541545811295,
+        "median_rank": 1936.0
+      }
+    }
+  ]
+}

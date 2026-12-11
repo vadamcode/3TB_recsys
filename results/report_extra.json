@@ -1,0 +1,108 @@
+{
+  "n_ratings": 1000209,
+  "n_users": 6040,
+  "n_items": 3706,
+  "density": 0.044683625622312845,
+  "median_len": 96,
+  "time_span": "April 2000 to February 2003",
+  "head_share": "12.2%",
+  "example_user": "curl \"http://127.0.0.1:8000/users/1/recommendations?k=3\"\n\n{\n  \"model\": \"hstu\",\n  \"user_id\": 1,\n  \"items\": [\n    {\n      \"movie_id\": 3054,\n      \"title\": \"Pok\u00e9mon: The First Movie (1998)\",\n      \"genres\": [\"Animation\", \"Children's\"],\n      \"year\": 1998,\n      \"rank\": 1,\n      \"score\": 0.5002\n    },\n    {\n      \"movie_id\": 1064,\n      \"title\": \"Aladdin and the King of Thieves (1996)\",\n      \"genres\": [\"Animation\", \"Children's\", \"Comedy\"],\n      \"year\": 1996,\n      \"rank\": 2,\n      \"score\": 0.4974\n    }\n    ...\n  ]\n}",
+  "example_session": "curl -X POST \"http://127.0.0.1:8000/recommendations/session\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"movie_ids\": [1, 588, 364], \"k\": 3}'\n\n{\n  \"model\": \"hstu\",\n  \"user_id\": null,\n  \"items\": [\n    {\n      \"movie_id\": 1097,\n      \"title\": \"E.T. the Extra-Terrestrial (1982)\",\n      \"genres\": [\"Children's\", \"Drama\", \"Fantasy\", \"Sci-Fi\"],\n      \"year\": 1982,\n      \"rank\": 1,\n      \"score\": 0.3096\n    },\n    {\n      \"movie_id\": 1210,\n      \"title\": \"Star Wars: Episode VI - Return of the Jedi (1983)\",\n      \"genres\": [\"Action\", \"Adventure\", \"Romance\", \"Sci-Fi\", \"War\"],\n      \"year\": 1983,\n      \"rank\": 2,\n      \"score\": 0.2851\n    }\n    ...\n  ]\n}",
+  "latency_ms": "about 4",
+  "session_titles": [
+    "E.T. the Extra-Terrestrial (1982)",
+    "Star Wars: Episode VI - Return of the Jedi (1983)",
+    "Star Wars: Episode I - The Phantom Menace (1999)"
+  ],
+  "pytest_output": "$ pytest -v\ntests/test_api.py::test_health PASSED\ntests/test_api.py::test_models_lists_hstu PASSED\ntests/test_api.py::test_movie_lookup PASSED\ntests/test_api.py::test_movie_search PASSED\ntests/test_api.py::test_user_recommendations_default_model PASSED\ntests/test_api.py::test_recommendations_exclude_history PASSED\n... (31 more) ...\ntests/test_models.py::test_sequential_model_trains_and_scores[sasrec] PASSED\ntests/test_models.py::test_sequential_model_trains_and_scores[hstu] PASSED\ntests/test_models.py::test_sequential_model_handles_unseen_session PASSED\ntests/test_models.py::test_hybrid_switches_to_cold_start_model PASSED\ntests/test_models.py::test_top_k_is_sorted PASSED\ntests/test_models.py::test_sampled_softmax_training_path PASSED\n\n43 passed in 1.46s",
+  "cold_lengths": [
+    1,
+    3,
+    5,
+    10,
+    20,
+    50
+  ],
+  "cold_rows": [
+    [
+      "Most popular",
+      "0.036",
+      "0.036",
+      "0.036",
+      "0.036",
+      "0.036",
+      "0.036"
+    ],
+    [
+      "Popular in your favourite genres",
+      "0.048",
+      "0.054",
+      "0.052",
+      "0.048",
+      "0.039",
+      "0.033"
+    ],
+    [
+      "Frequently watched together",
+      "0.181",
+      "0.228",
+      "0.236",
+      "0.207",
+      "0.207",
+      "0.207"
+    ],
+    [
+      "Item-based collaborative filtering",
+      "0.143",
+      "0.153",
+      "0.144",
+      "0.126",
+      "0.100",
+      "0.077"
+    ],
+    [
+      "Matrix factorisation (implicit ALS)",
+      "0.144",
+      "0.192",
+      "0.197",
+      "0.179",
+      "0.143",
+      "0.101"
+    ],
+    [
+      "Hybrid (weighted + switching)",
+      "0.048",
+      "0.054",
+      "0.243",
+      "0.214",
+      "0.210",
+      "0.212"
+    ],
+    [
+      "SASRec transformer",
+      "0.121",
+      "0.196",
+      "0.223",
+      "0.255",
+      "0.271",
+      "0.276"
+    ],
+    [
+      "HSTU generative recommender (Meta)",
+      "0.071",
+      "0.165",
+      "0.238",
+      "0.281",
+      "0.287",
+      "0.294"
+    ]
+  ],
+  "published_comment": "Our three transformers land within 1 to 5% of the published MovieLens-1M numbers, and in the same order: SASRec < HSTU < HSTU-large. SASRec matches almost exactly (HR@10 0.282 against 0.285). HSTU is 4% below the paper on HR@10 and 1% below on NDCG@10. HSTU-large is about 5% below, which is expected because it was stopped at 60 epochs on a CPU while its validation score was still rising (Figure 9), whereas the paper trains for more than 100 epochs on GPUs. The size of the gaps between models also agrees: the paper reports HSTU about 7% above SASRec on NDCG@10 and we measure 5%; the paper reports HSTU-large 10% above HSTU and we measure 6%. This is strong evidence that the implementation is faithful.",
+  "beyond_comment": "Accuracy and variety do not conflict here. The transformers are the most accurate models and also show the widest part of the catalogue: HSTU's top-10 lists together cover 63.9% of all movies, against 5.4% for the popularity list, 13.3% for item-KNN and 50.6% for the hybrid. Their average popularity percentile (0.84) is the lowest of all collaborative models, so they lean less on blockbusters. Content-based filtering has by far the highest novelty (6.0 bits) and the lowest popularity bias (0.51), but its lists are narrow in genre (diversity 0.14) and rarely contain the movie the user actually picks; it is useful as a component for new items rather than on its own. Genre popularity has the lowest diversity (0.07) because it keeps recommending the user's top genre.",
+  "activity_comment": "HSTU is the best model in every activity group. All models are more accurate for users with fewer ratings. This looks surprising but is a property of MovieLens: light users rated most of their films in one sign-up session, mostly well-known titles in a predictable order, while heavy users have long and varied histories over months. The gap between HSTU and the hybrid is largest for light users (0.374 against 0.253 HR@10) and stays above 0.03 for the heaviest users, so the sequential model helps everyone.",
+  "cold_comment": "Three findings matter for a real service. First, HSTU needs a few actions: with only the last movie it is weaker than item-KNN and co-watch (0.071 against 0.143 and 0.181), but from five movies on it overtakes every classic model, and with ten or more it is clearly the best. Second, order-free models get better when they see less: ALS reaches 0.197 from the last five ratings against 0.085 from the full history, because old ratings blur what the user wants now. Third, the hybrid's rule of switching to genre popularity below five ratings is the wrong choice for MovieLens (0.048 with one rating, while co-watch reaches 0.181). The practical design is therefore a switching system that serves co-watch or item-KNN for the first one to four actions and HSTU from the fifth.",
+  "business_comment": "Offline metrics are not revenue, but they can be translated into rough expectations. On the test set HSTU-large puts the movie the user actually watched next into the top 10 for 31.4% of users, against 21.4% for the hybrid and 3.6% for a popularity row: about 1.5 times as many useful first rows as the best classic system and 8.6 times as many as no personalisation. Coverage rises from 5% to more than 60% of the catalogue, so licensed long-tail titles actually get shown. Published A/B tests of HSTU-style systems report engagement gains of a few percent (12.4% at Meta for the original HSTU, 4 to 8% for ULTRA-HSTU, +2.26% listening time for Yandex's ARGUS, +9.74% GMV per user for OneTrans-V2). For a subscription service the relevant chain is: better first row, more plays started from recommendations, more watch time, lower churn. Even a 1% churn reduction is large for a service with millions of subscribers, which is why these models are worth their compute cost; the size of the effect must be confirmed with an A/B test (Section 13).",
+  "outcome_comment": "Based on the offline results and the published A/B tests of similar systems, a realistic expectation for replacing a popularity and item-KNN home page with HSTU is: a clear rise in click-through on the personal row (offline HR@10 is 4 to 8 times higher), a smaller but meaningful rise in watch time (published HSTU-family deployments report about 2 to 12%), much broader catalogue exposure (coverage from about 5-13% to over 60%), and higher infrastructure cost, because a transformer must run for every request. The business case holds if the watch-time and retention gain pays for the serving cost; the release process above is designed to measure exactly that before full rollout. Risks to watch are filter bubbles (monitored with diversity and coverage), manipulation (Section 10) and over-optimising for clicks rather than satisfaction (guarded by play-through rate).",
+  "attack_comment": "HSTU is the most vulnerable model. With fake accounts equal to 5% of the user base, the share of real users who get the target in their top 10 rises from 0.07% to 2.3% (about 33 times), its share in the top 50 from 0.7% to 8.1%, and its median rank improves from 1,936 to 663. The reason is the same property that makes HSTU accurate: it learns strongly from what follows what, and every fake profile ends with the same 'popular film, then target' pattern. Most popular moves the target from rank 1,432 to 577 but never into a top-50 list, because 302 extra views are still far fewer than a blockbuster has. Co-watch and item-KNN are almost unaffected, because their similarities are normalised by popularity, so the fake pairs between blockbusters and the target are diluted by the thousands of real co-views of those blockbusters. ALS moves slightly. The simple detector caught every fake account (60, 121 and 302 of them) with no real user flagged, and after removing them all models return exactly to their clean behaviour. The drawback is that this attack was naive: real attackers spread activity over days, vary ratings and copy real users' histories, and then a fixed rule either misses them or starts flagging real people who binge-watch. In practice platforms combine behavioural anomaly detection, graph analysis of account clusters, rate limits on new accounts, delayed or down-weighted influence of young accounts, and robust training. The lesson for the business is that the most accurate modern model needs the strongest data-integrity guard in front of it.",
+  "conclusion": "Twelve recommendation methods were built and compared on MovieLens-1M under one strict protocol (leave-one-out, full ranking over all 3,706 movies). Heuristics and order-free classic models reach HR@10 of 0.02 to 0.09; adding the order of recent viewing (co-watch heuristic, hybrid) lifts this to about 0.21; transformers that model the whole sequence reach 0.28 to 0.31. Meta's HSTU, chosen after reviewing 47 papers from 2025 and 2026, is the most accurate model, beats a same-size SASRec by 5% NDCG@10, scales with depth (HSTU-large is 6% better again) and reproduces the published MovieLens-1M results within a few percent. It also shows the widest part of the catalogue. Its weaknesses are the ones the literature also reports: it needs a few actions before it shines, it is the most sensitive model to injected fake profiles, and it costs more to serve. These are addressed with a switching design for new users, account-level fraud detection, and the production and monitoring practices described in Sections 12 and 13. The model is served by a FastAPI service with nine endpoints and protected by 43 automated tests that GitHub Actions runs on every push."
+}

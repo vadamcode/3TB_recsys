@@ -1,0 +1,11 @@
+{
+  "weights": {
+    "cowatch": 2.0,
+    "item_knn": 0.0,
+    "user_knn": 0.25,
+    "als": 1.0,
+    "content": 0.5,
+    "popular": 2.0
+  },
+  "valid_NDCG@10": 0.12204521575439094
+}
